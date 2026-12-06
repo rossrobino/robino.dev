@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<style>
+		.sky { fill: #f4c9a3; }
+		.sun { fill: #fbe3bd; }
+		.moon { display: none; fill: #ece5d3; }
+		.field { fill: #d8a457; }
+		.horizon { fill: #bd8540; }
+		.blazer { fill: #3a4560; }
+		.lapel { fill: #2c3550; }
+		@media (prefers-color-scheme: dark) {
+			.sky { fill: #515f80; }
+			.sun { display: none; }
+			.moon { display: inline; }
+			.field { fill: #c9a46f; }
+			.horizon { fill: #a8844f; }
+			.blazer { fill: #262d40; }
+			.lapel { fill: #1b2030; }
+		}
+	</style>
+	<clipPath id="squircle">
+		<path d="M32 0C55 0 64 9 64 32S55 64 32 64 0 55 0 32 9 0 32 0Z" />
+	</clipPath>
+	<g clip-path="url(#squircle)">
+		<rect class="sky" width="64" height="64" />
+		<circle class="sun" cx="51" cy="41" r="7" />
+		<circle class="moon" cx="51" cy="13" r="3.4" />
+		<rect class="field" y="44" width="64" height="20" />
+		<rect class="horizon" y="44" width="64" height="2.5" />
+		<path class="blazer" d="M5 64C5 48 16 41.5 32 41.5S59 48 59 64Z" />
+		<path class="lapel" d="M24.6 42L32 60L28 41.2Z" />
+		<path class="lapel" d="M39.4 42L32 60L36 41.2Z" />
+		<path fill="#15171c" d="M27.6 41.4L32 53.5L36.4 41.4Z" />
+		<rect fill="#d7a585" x="28.4" y="32" width="7.2" height="10.5" />
+		<ellipse fill="#dca686" cx="22.6" cy="27.4" rx="1.9" ry="3" />
+		<ellipse fill="#dca686" cx="41.4" cy="27.4" rx="1.9" ry="3" />
+		<ellipse fill="#e8bc9c" cx="32" cy="26" rx="9.6" ry="11.6" />
+		<path fill="#6f5442" d="M22.5 21.8C22.4 23.8 22.6 25.6 23 26.6L23.9 26.2C23.6 24.6 23.6 23.2 23.9 21.4Z" />
+		<path fill="#6f5442" d="M41.5 21.8C41.6 23.8 41.4 25.6 41 26.6L40.1 26.2C40.4 24.6 40.4 23.2 40.1 21.4Z" />
+		<path fill="#5a3f2d" d="M23 23C22.6 18.8 23.4 15.8 25.4 14.2C26.8 13 28.4 12.3 30 12.2Q31.1 11.7 32.2 11.7Q33.3 11.7 34.4 12.1C36.4 12.3 38.4 13 39.6 14.2C41.2 15.8 41.8 18.8 41.2 23C40.6 21 39.6 20 38 19.6C35.6 18.9 33.6 18.7 32 18.7C29.6 18.7 27 19.1 25.6 19.8C24.4 20.4 23.5 21.4 23 23Z" />
+		<path fill="none" stroke="#94734f" stroke-width="0.9" stroke-linecap="round" d="M27.6 16.2Q28.6 14.8 30 13.9M31.4 15.8Q32.4 14.3 33.8 13.5M35 15.9Q36 14.5 37.4 13.9" />
+	</g>
+</svg>
