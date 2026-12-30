@@ -26,7 +26,15 @@ export async function fetchRepos() {
 				new Date(String(a["created_at"])).valueOf(),
 		);
 
-		const projectNames = ["drab", "typo", "uico", "domco", "ovr", "plought"];
+		const projectNames = [
+			"drab",
+			"typo",
+			"uico",
+			"domco",
+			"ovr",
+			"plought",
+			"rai",
+		];
 
 		return repos.filter((repo) => projectNames.includes(repo.name));
 	} catch (error) {
