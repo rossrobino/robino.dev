@@ -2,8 +2,32 @@ import { markdownProcessor } from "@/lib/md";
 import type { Endpoints } from "@octokit/types";
 import { cacheLife } from "next/cache";
 
-export type ReposData =
-	Endpoints["GET /users/{username}/repos"]["response"]["data"];
+type Repo =
+	Endpoints["GET /users/{username}/repos"]["response"]["data"][number];
+
+export type Project = Pick<
+	Repo,
+	| "name"
+	| "description"
+	| "homepage"
+	| "created_at"
+	| "pushed_at"
+	| "stargazers_count"
+> &
+	// omitted when the repo is private
+	Partial<Pick<Repo, "html_url" | "full_name">>;
+
+/** Projects with private repos, these aren't returned from the GitHub API. */
+const privateProjects: Project[] = [
+	{
+		name: "weeknights",
+		description: "Recipe book and meal planner",
+		homepage: "https://weeknights.org",
+		created_at: "2026-10-15T18:03:33Z",
+		pushed_at: "2026-12-30T19:34:28Z",
+		stargazers_count: 0,
+	},
+];
 
 export async function fetchRepos() {
 	"use cache";
@@ -17,14 +41,7 @@ export async function fetchRepos() {
 			fetch("https://api.github.com/users/ovrjs/repos").then((r) => r.json()),
 		]);
 
-		const repos: ReposData = [...reposRes, ...ovrRes];
-
-		// sort by most recent first
-		repos.sort(
-			(a, b) =>
-				new Date(String(b["created_at"])).valueOf() -
-				new Date(String(a["created_at"])).valueOf(),
-		);
+		const repos: Repo[] = [...reposRes, ...ovrRes];
 
 		const projectNames = [
 			"drab",
@@ -36,7 +53,17 @@ export async function fetchRepos() {
 			"rai",
 		];
 
-		return repos.filter((repo) => projectNames.includes(repo.name));
+		const projects: Project[] = [
+			...repos.filter((repo) => projectNames.includes(repo.name)),
+			...privateProjects,
+		];
+
+		// sort by most recent first
+		return projects.sort(
+			(a, b) =>
+				new Date(String(b["created_at"])).valueOf() -
+				new Date(String(a["created_at"])).valueOf(),
+		);
 	} catch (error) {
 		console.error(error);
 		return [];
